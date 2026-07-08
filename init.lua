@@ -168,7 +168,7 @@ do
   -- Diagnostic Config & Keymaps
   --  See `:help vim.diagnostic.Opts`
   vim.diagnostic.config {
-    update_in_insert = true,
+    update_in_insert = false,
     severity_sort = true,
     float = { border = 'rounded', source = 'if_many' },
     underline = { severity = { min = vim.diagnostic.severity.WARN } },
@@ -684,7 +684,6 @@ do
     -- ts_ls = {},
 
     ty = {},
-    bashls = {},
 
     stylua = {}, -- Used to format Lua code
 
@@ -765,12 +764,8 @@ do
     format_on_save = function(bufnr)
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
-        lua = true,
-
-        python = true,
-
-        sh = true,
-        bash = true,
+        -- lua = true,
+        -- python = true,
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 500 }
@@ -783,24 +778,12 @@ do
     },
     -- You can also specify external formatters in here.
     formatters_by_ft = {
-      -- rust
-      rust = { 'rustfmt' },
-
-      -- python
-      python = { 'ruff' },
-
-      -- posix shells
-      sh = { 'shfmt', 'beautysh', 'shellharden', stop_after_first = true },
-      bash = { 'shfmt', 'beautysh', 'shellharden', stop_after_first = true },
-      zsh = { 'shfmt', 'beautysh', 'shellharden', stop_after_first = true },
-
-      -- prettier
-      javascript = { 'prettierd', 'prettier', stop_after_first = true },
-      typescript = { 'prettierd', 'prettier', stop_after_first = true },
-      json = { 'prettierd', 'prettier', stop_after_first = true },
-
-      -- kdl
-      kdl = { 'kdlfmt' },
+      -- rust = { 'rustfmt' },
+      -- Conform can also run multiple formatters sequentially
+      -- python = { "isort", "black" },
+      --
+      -- You can use 'stop_after_first' to run the first available formatter from the list
+      -- javascript = { "prettierd", "prettier", stop_after_first = true },
     },
   }
 
