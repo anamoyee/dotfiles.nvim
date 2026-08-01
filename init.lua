@@ -683,6 +683,8 @@ do
     -- But for many setups, the LSP (`ts_ls`) will work just fine
     -- ts_ls = {},
 
+    tombi = {},
+
     ty = {},
     bashls = {},
 
@@ -743,6 +745,25 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
+    --'bash-language-server',
+    'bacon',
+    'beautysh',
+    'debugpy',
+    'kdlfmt',
+    'lua-language-server',
+    'prettier',
+    'prettierd',
+    'ruff',
+    'rust-analyzer',
+    'shellcheck',
+    --'shellharden',
+    'shfmt',
+    'stylua',
+    --'termux-language-server',
+    'tombi',
+    'ty',
+    'usort',
+    'uv',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -783,6 +804,9 @@ do
     },
     -- You can also specify external formatters in here.
     formatters_by_ft = {
+      -- toml
+      toml = { 'tombi' },
+
       -- rust
       rust = { 'rustfmt' },
 
