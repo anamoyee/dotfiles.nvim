@@ -45,6 +45,11 @@ lint.linters_by_ft = {
 -- lint.linters_by_ft['terraform'] = nil
 -- lint.linters_by_ft['text'] = nil
 
+-- Force markdownlint to read from standard input (live buffer) instead of disk
+lint.linters.markdownlint.args = {
+  '--stdin',
+}
+
 -- Create autocommand which carries out the actual linting
 -- on the specified events.
 local lint_augroup = vim.api.nvim_create_augroup('lint', { clear = true })

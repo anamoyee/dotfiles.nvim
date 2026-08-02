@@ -746,6 +746,7 @@ do
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
     --'bash-language-server',
+    'markdownlint',
     'bacon',
     'beautysh',
     'debugpy',
@@ -804,6 +805,9 @@ do
     },
     -- You can also specify external formatters in here.
     formatters_by_ft = {
+      -- markdown
+      markdown = { 'markdownlint' },
+
       -- toml
       toml = { 'tombi' },
 
