@@ -748,7 +748,6 @@ do
     --'bash-language-server',
     'markdownlint',
     'bacon',
-    'beautysh',
     'debugpy',
     'kdlfmt',
     'lua-language-server',
@@ -758,7 +757,8 @@ do
     'rust-analyzer',
     'shellcheck',
     --'shellharden',
-    'shfmt',
+    --'shfmt', # no longer used - replaced by beautysh, since that one also supports zsh
+    'beautysh',
     'stylua',
     --'termux-language-server',
     'tombi',
@@ -792,6 +792,7 @@ do
         python = true,
 
         sh = true,
+        zsh = true,
         bash = true,
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
@@ -818,9 +819,9 @@ do
       python = { 'ruff' },
 
       -- posix shells
-      sh = { 'shfmt', 'beautysh', 'shellharden', stop_after_first = true },
-      bash = { 'shfmt', 'beautysh', 'shellharden', stop_after_first = true },
-      zsh = { 'shfmt', 'beautysh', 'shellharden', stop_after_first = true },
+      sh = { 'beautysh', 'shfmt', 'shellharden', stop_after_first = true },
+      bash = { 'beautysh', 'shfmt', 'shellharden', stop_after_first = true },
+      zsh = { 'beautysh', 'shellharden', stop_after_first = true },
 
       -- prettier
       javascript = { 'prettierd', 'prettier', stop_after_first = true },
