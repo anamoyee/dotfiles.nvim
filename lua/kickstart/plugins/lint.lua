@@ -10,7 +10,7 @@ lint.linters_by_ft = {
   --bash = { 'shellcheck' },
   --sh = { 'shellcheck' },
   --zsh = { 'shellcheck' },
-  rust = { 'bacon' },
+  rust = { 'clippy' },
 }
 
 -- To allow other plugins to add linters to require('lint').linters_by_ft,
